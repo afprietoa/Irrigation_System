@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -29,9 +30,14 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        compose = true
     }
 
     packaging {
@@ -46,19 +52,35 @@ android {
 }
 
 dependencies {
-    implementation(libs.activity.ktx)
+    // Legacy XML views (MqttManager / SensorData Java interop)
     implementation(libs.appcompat)
-    implementation(libs.constraintlayout)
     implementation(libs.material)
 
-    // MQTT client — reemplazo moderno de Paho Android Service (descontinuado)
+    // Jetpack Compose BOM (manages all compose versions)
+    val composeBom = platform("androidx.compose:compose-bom:2024.06.00")
+    implementation(composeBom)
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-graphics")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-extended")
+
+    // Activity + ViewModel for Compose
+    implementation("androidx.activity:activity-compose:1.9.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.3")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.3")
+
+    // MQTT client
     implementation("com.hivemq:hivemq-mqtt-client:1.3.14")
 
     // JSON
     implementation("com.google.code.gson:gson:2.11.0")
 
-    // Gráficos en tiempo real (opcional)
+    // Charts (AndroidView wrapper for line charts)
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+
+    debugImplementation("androidx.compose.ui:ui-tooling")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Banner de estado de conexión -->
+        <TextView
+            android:id="@+id/tvEstado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#EEEEEE"
+            android:padding="8dp"
+            android:text="Estado: conectando..."
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Lecturas en vivo"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- Humedad del suelo -->
+        <LinearLayout style="@style/SensorCard">
+            <TextView
+                style="@style/SensorLabel"
+                android:text="Humedad del suelo" />
+            <TextView
+                android:id="@+id/tvHumSuelo"
+                style="@style/SensorValue"
+                android:text="-- %" />
+        </LinearLayout>
+
+        <!-- Temperatura -->
+        <LinearLayout style="@style/SensorCard">
+            <TextView
+                style="@style/SensorLabel"
+                android:text="Temperatura" />
+            <TextView
+                android:id="@+id/tvTemp"
+                style="@style/SensorValue"
+                android:text="-- °C" />
+        </LinearLayout>
+
+        <!-- Humedad del aire -->
+        <LinearLayout style="@style/SensorCard">
+            <TextView
+                style="@style/SensorLabel"
+                android:text="Humedad del aire" />
+            <TextView
+                android:id="@+id/tvHumAire"
+                style="@style/SensorValue"
+                android:text="-- %" />
+        </LinearLayout>
+
+        <!-- Nivel de luz -->
+        <LinearLayout style="@style/SensorCard">
+            <TextView
+                style="@style/SensorLabel"
+                android:text="Nivel de luz" />
+            <TextView
+                android:id="@+id/tvLuz"
+                style="@style/SensorValue"
+                android:text="-- %" />
+        </LinearLayout>
+
+        <!-- Separador -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="#CCCCCC" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Control"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvBombaEstado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Bomba: --"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tvModoActual"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Modo actual: --"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvUmbralActual"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Umbral actual: --"
+            android:textSize="14sp" />
+
+        <!-- Selector de modo -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Modo de operación"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgModo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbAuto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Auto" />
+
+            <RadioButton
+                android:id="@+id/rbManual"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:text="Manual" />
+        </RadioGroup>
+
+        <!-- Switch de bomba (solo activo en modo manual) -->
+        <Switch
+            android:id="@+id/swBomba"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Bomba (solo en modo Manual)"
+            android:textSize="16sp" />
+
+        <!-- Umbral de humedad -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Umbral de humedad (%)"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etUmbral"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="ej. 40"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/btnEnviarUmbral"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Enviar" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
